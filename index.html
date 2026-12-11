@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Zoetrope — Salmen Khabou, full-stack developer</title>
+<meta name="description" content="Zoetrope: the interactive portfolio of Salmen Khabou, full-stack developer. Every screen on the wall is a real project.">
+<meta property="og:title" content="Zoetrope — Salmen Khabou">
+<meta property="og:description" content="An interactive portfolio: every screen on the wall is a real project.">
+<meta property="og:image" content="https://salmen-zoetrope.netlify.app/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#120a0c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div class="vignette"></div>
+
+<div id="loader"><div class="ld-title">Zoetrope</div><div class="ld-bar"><i></i></div><div class="ld-pct">0%</div></div>
+
+<header class="topbar">
+  <a class="brand" href="#" data-goto="0">Salmen Khabou</a>
+  <nav><button id="btn-about">About</button><span class="dash"></span><button id="btn-index">Index</button><span class="dash"></span><button id="btn-sound">Sound off</button></nav>
+</header>
+
+<section class="ov hero" data-from="0" data-to="0.055">
+  <h1>Zoetrope</h1>
+  <p>Projects by Salmen Khabou, from live products to client sites and experiments, playing on the walls of a turning tower. Scroll down to stand among them.</p>
+</section>
+<div class="ov scrollhint" data-from="0" data-to="0.05">Scroll to descend <span>↓</span></div>
+
+<section class="ov chapter" data-from="0.07" data-to="0.17">
+  <span class="num"><i></i>01</span>
+  <h2>Every screen is<br>a real project.</h2>
+  <p>Each frame is a full-page capture of something I designed and built, scrolling from top to bottom.</p>
+</section>
+<section class="ov chapter" data-from="0.19" data-to="0.29">
+  <span class="num"><i></i>02</span>
+  <h2>Pull one<br>off the wall.</h2>
+  <p>Down on the floor, the projects come to you one at a time. Step inside any of them.</p>
+</section>
+<div class="ov nowshowing" data-from="0.055" data-to="0.33"><small>Now showing</small><b id="now-name">ArabiKid</b></div>
+
+<section class="ov project" id="project" data-from="0.37" data-to="0.895">
+  <span class="count"><i></i><em id="p-num">01</em> / <em id="p-total">09</em></span>
+  <h2 id="p-name">ArabiKid</h2>
+  <p class="kind" id="p-kind"></p>
+  <p class="tags" id="p-tags"></p>
+  <p class="quote" id="p-quote"></p>
+  <div class="links"><button id="p-step">Step inside →</button><a id="p-open" target="_blank" rel="noopener">Open in a new tab ↗</a></div>
+</section>
+<ol class="ov index" id="index" data-from="0.37" data-to="0.895"></ol>
+
+<section class="ov outro" data-from="0.955" data-to="1.01">
+  <h2>Your project,<br>next on the wall.</h2>
+  <p>Salmen Khabou designs and builds websites that move.</p>
+  <div class="pills"><a class="pill" id="contact" href="#">Start a project →</a><button class="pill" id="outro-about">About me</button><a class="pill" id="github" href="#" target="_blank" rel="noopener">GitHub ↗</a></div>
+</section>
+<footer class="ov fine" data-from="0.955" data-to="1.01">Every screen is a capture of a project designed and built by Salmen Khabou. Figure: Mixamo soldier via three.js examples.</footer>
+
+<!-- Step inside: case study + full-page capture -->
+<div id="modal" class="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="c-name">
+  <div class="m-bar"><span id="m-title"></span><a id="m-open" target="_blank" rel="noopener">Open ↗</a><button id="m-close" aria-label="Close">Close ✕</button></div>
+  <div class="m-body" id="m-scroll">
+    <article class="case">
+      <p class="eyebrow" id="c-eyebrow"></p>
+      <h2 id="c-name"></h2>
+      <p class="lead" id="c-brief"></p>
+      <dl class="meta">
+        <div><dt>Role</dt><dd id="c-role"></dd></div>
+        <div id="c-when-row"><dt>When</dt><dd id="c-when"></dd></div>
+        <div><dt>Status</dt><dd id="c-status"></dd></div>
+        <div class="wide"><dt>Stack</dt><dd id="c-stack"></dd></div>
+      </dl>
+      <h3>What I built</h3>
+      <ul id="c-built"></ul>
+      <a class="pill solid" id="c-link" target="_blank" rel="noopener"></a>
+    </article>
+    <p class="cap-label">The site, top to bottom</p>
+    <div class="shot"><img id="m-img" alt="" loading="lazy"></div>
+  </div>
+</div>
+
+<!-- About -->
+<div id="about" class="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="a-title">
+  <div class="m-bar"><span>About</span><a href="assets/Salmen_Khabou_CV.pdf" download>Download CV (PDF) ↓</a><button id="a-close" aria-label="Close">Close ✕</button></div>
+  <div class="m-body">
+    <article class="case about">
+      <p class="eyebrow">Full-stack developer · Software engineering student</p>
+      <h2 id="a-title">Salmen Khabou</h2>
+      <p class="lead">I build web apps end to end, from the interface to the server they run on. I study software engineering at ISIMS in Sfax, Tunisia, and I'm spending this semester on an Erasmus+ exchange at Lublin University of Technology in Poland.</p>
+      <div class="pills left">
+        <a class="pill solid" href="assets/Salmen_Khabou_CV.pdf" download>Download CV (PDF) ↓</a>
+        <a class="pill" href="mailto:salmenkhabou3@gmail.com">salmenkhabou3@gmail.com</a>
+        <a class="pill" href="https://www.linkedin.com/in/khabou-salmen-287b441b5/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="pill" href="https://github.com/salmenkhabou" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+
+      <h3>Experience</h3>
+      <ol class="timeline">
+        <li><span class="when">Jun – Aug 2026</span><div><b>Software Engineering Intern · ECMConsulting</b><p>Owned ArabiKid end to end: application architecture, Linux hosting, Nginx production and staging, Docker, GitLab CI/CD, authentication, real-time features and monitoring.</p></div></li>
+        <li><span class="when">Jun – Aug 2025</span><div><b>Software Engineering Intern · SoftPro</b><p>Developed ERP front-end and back-end features with .NET, Angular and IIS in an Agile team.</p></div></li>
+        <li><span class="when">Feb – Jun 2024</span><div><b>Intern Developer · Piximind</b><p>Built React/TypeScript interfaces and NestJS services, and integrated AI features through Flask.</p></div></li>
+        <li><span class="when">Jan – Feb 2023</span><div><b>Intern Developer · ICS</b><p>Developed Laravel web projects and customised WordPress content and features.</p></div></li>
+        <li><span class="when">Jan – Feb 2022</span><div><b>Intern Developer · LOGICOM</b><p>Worked on Laravel features and got hands-on experience with development and deployment.</p></div></li>
+      </ol>
+
+      <h3>Skills</h3>
+      <dl class="skills">
+        <div><dt>Interface</dt><dd>React, Next.js, Angular, TypeScript, Flutter</dd></div>
+        <div><dt>Back end</dt><dd>Node.js, NestJS, Spring Boot, ASP.NET Core, Flask, Django, Laravel</dd></div>
+        <div><dt>Infrastructure</dt><dd>Docker, Linux, Nginx, GitLab CI/CD, GitHub Actions, Azure</dd></div>
+        <div><dt>Data &amp; AI</dt><dd>PostgreSQL, Prisma, SQL Server, LLM applications, n8n</dd></div>
+      </dl>
+
+      <h3>Education</h3>
+      <ol class="timeline">
+        <li><span class="when">Oct 2026 – now</span><div><b>Erasmus+ exchange semester · Lublin University of Technology</b><p>Faculty of Electrical Engineering and Computer Science, Lublin, Poland</p></div></li>
+        <li><span class="when">Sep 2024 – now</span><div><b>Engineering degree, software engineering · ISIMS</b><p>Higher Institute of Computer Science and Multimedia of Sfax, Tunisia</p></div></li>
+        <li><span class="when">2021 – 2024</span><div><b>Degree in Information Systems Development · ISET Sfax</b><p>Higher Institute of Technological Studies, Sfax, Tunisia</p></div></li>
+      </ol>
+
+      <h3>Certificates</h3>
+      <ul class="plain">
+        <li><a href="https://learn.nvidia.com/certificates?id=8eq2iTzuR8qOWAJfAdULew" target="_blank" rel="noopener">Building LLM Applications with Prompt Engineering ↗</a><span>NVIDIA · Mar 2026</span></li>
+        <li><a href="https://learn.nvidia.com/certificates?id=25-DFhcFQnyO0ajiGEqetg" target="_blank" rel="noopener">Fundamentals of Deep Learning ↗</a><span>NVIDIA · Nov 2025</span></li>
+        <li><a href="https://cert.efset.org/phNtW7" target="_blank" rel="noopener">English C1 Advanced ↗</a><span>EF SET · Dec 2025</span></li>
+      </ul>
+
+      <h3>Languages</h3>
+      <p class="inline">Arabic (native) · French (professional) · English (C1) · Spanish (elementary)</p>
+
+      <h3>Beyond code</h3>
+      <ul class="plain">
+        <li>IEEE ambassador: selected for the UNESCO-SIGHT Changemakers Program, Best Ambassador at PES TGM 6.0<span>2026</span></li>
+        <li>IEEE ISIMS Student Branch: Vice Chair of SIGHT and of IES/PES, Treasurer<span>2025 – 2026</span></li>
+      </ul>
+    </article>
+  </div>
+</div>
+
+<div id="scroll"></div>
+<noscript><p style="position:fixed;inset:auto 0 40px;text-align:center;color:#fff">This portfolio needs JavaScript and WebGL.</p></noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>

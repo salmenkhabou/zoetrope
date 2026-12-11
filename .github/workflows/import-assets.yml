@@ -1,0 +1,32 @@
+# One-time job: copies the screen captures, link-preview image and CV PDF
+# from the live site into the repository. Safe to delete after it has run once.
+name: Import captures from the live site
+on:
+  push:
+    paths: [".github/workflows/import-assets.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download captures
+        run: |
+          base=https://salmen-zoetrope.netlify.app
+          for id in arabikid mtc kohinoor medidesk ampdefend opus streaks lapalma lifetracker coffee; do
+            for d in screens screens-hd full; do
+              curl -fsSL --retry 3 --create-dirs -o "assets/$d/$id.jpg" "$base/assets/$d/$id.jpg"
+            done
+          done
+          curl -fsSL --retry 3 -o assets/og.jpg "$base/assets/og.jpg"
+          curl -fsSL --retry 3 -o assets/Salmen_Khabou_CV.pdf "$base/assets/Salmen_Khabou_CV.pdf"
+          ls -la assets/*
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets
+          git commit -m "chore: import screen captures and CV from the live site"
+          git push
