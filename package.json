@@ -1,0 +1,9 @@
+{
+  "name": "zoetrope",
+  "private": true,
+  "type": "module",
+  "description": "Salmen Khabou's interactive 3D portfolio",
+  "scripts": {
+    "build": "node tools/build-projects-page.mjs"
+  }
+}

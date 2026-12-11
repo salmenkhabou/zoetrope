@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Projects — Salmen Khabou, full-stack developer</title>
+<meta name="description" content="Projects by Salmen Khabou, full-stack developer: ArabiKid, MTC Académie, Kohinoor Kebab, MediDesk, AMPDefend and more, with the stack and what was built for each.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://salmen-zoetrope.netlify.app/projects/">
+<meta property="og:title" content="Projects — Salmen Khabou">
+<meta property="og:description" content="Every project, with screenshots, stack and what was built.">
+<meta property="og:image" content="https://salmen-zoetrope.netlify.app/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#120a0c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","name":"Salmen Khabou","jobTitle":"Full-stack developer","url":"https://salmen-zoetrope.netlify.app","email":"salmenkhabou3@gmail.com","sameAs":["https://github.com/salmenkhabou","https://www.linkedin.com/in/khabou-salmen-287b441b5/"]},{"@type":"ItemList","name":"Projects by Salmen Khabou","itemListElement":[{"@type":"ListItem","position":1,"name":"ArabiKid","url":"https://salmen-zoetrope.netlify.app/projects/#arabikid"},{"@type":"ListItem","position":2,"name":"MTC Académie","url":"https://salmen-zoetrope.netlify.app/projects/#mtc"},{"@type":"ListItem","position":3,"name":"Kohinoor Kebab","url":"https://salmen-zoetrope.netlify.app/projects/#kohinoor"},{"@type":"ListItem","position":4,"name":"MediDesk","url":"https://salmen-zoetrope.netlify.app/projects/#medidesk"},{"@type":"ListItem","position":5,"name":"AMPDefend","url":"https://salmen-zoetrope.netlify.app/projects/#ampdefend"},{"@type":"ListItem","position":6,"name":"Athena","url":"https://salmen-zoetrope.netlify.app/projects/#opus"},{"@type":"ListItem","position":7,"name":"Streaks","url":"https://salmen-zoetrope.netlify.app/projects/#streaks"},{"@type":"ListItem","position":8,"name":"La Palma AR Menu","url":"https://salmen-zoetrope.netlify.app/projects/#lapalma"},{"@type":"ListItem","position":9,"name":"LifeTracker","url":"https://salmen-zoetrope.netlify.app/projects/#lifetracker"},{"@type":"ListItem","position":10,"name":"Coffee Shop","url":"https://salmen-zoetrope.netlify.app/projects/#coffee"}]}]}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#120a0c;--fg:#f4efe9;--mu:rgba(244,239,233,.6);--line:rgba(255,255,255,.09);--serif:'Bodoni Moda',Didot,Georgia,serif;--sans:'Inter',system-ui,-apple-system,sans-serif}
+html{background:var(--bg)}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);-webkit-font-smoothing:antialiased;line-height:1.55}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:22px 0;font-size:12px}
+.top b{font-weight:600}
+.top nav{display:flex;gap:18px;color:var(--mu)}
+.top nav a{text-decoration:none}
+.top nav a:hover{color:var(--fg)}
+header.hero{padding:56px 0 40px;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);margin-bottom:14px}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(52px,9vw,110px);line-height:.95;margin-bottom:18px}
+.lead{font-size:17px;max-width:620px;color:rgba(244,239,233,.86);margin-bottom:24px}
+.pills{display:flex;flex-wrap:wrap;gap:10px}
+.pill{font-size:12px;padding:10px 18px;border:1px solid rgba(255,255,255,.35);border-radius:999px;text-decoration:none}
+.pill.solid{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.pill:hover{border-color:#fff}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:34px 28px;padding:44px 0}
+.card{border-top:1px solid var(--line);padding-top:18px}
+.thumb{display:block;border-radius:10px;overflow:hidden;background:#1d1115;aspect-ratio:16/10;box-shadow:0 0 0 1px var(--line)}
+.thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .5s ease}
+.thumb:hover img{transform:scale(1.025)}
+.body{padding-top:16px}
+.num{font-size:11px;letter-spacing:.14em;color:var(--accent);margin-bottom:6px}
+h2{font-family:var(--serif);font-weight:400;font-size:34px;line-height:1.05;margin-bottom:10px}
+.kind{font-size:15px;color:rgba(244,239,233,.86);margin-bottom:8px}
+.meta{font-size:12px;color:var(--mu);margin-bottom:4px}
+.tags{font-size:12px;letter-spacing:.03em;color:var(--mu);margin-bottom:12px}
+details{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:14px}
+summary{cursor:pointer;padding:10px 0;font-size:13px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";float:right;color:var(--mu)}
+details[open] summary:after{content:"–"}
+details ul{list-style:none;padding-bottom:10px}
+details li{position:relative;padding:6px 0 6px 20px;font-size:14px;color:rgba(244,239,233,.82)}
+details li:before{content:"";position:absolute;left:0;top:16px;width:11px;height:2px;background:var(--accent)}
+.links{display:flex;gap:20px;font-size:12.5px}
+.links a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35);padding-bottom:2px}
+.links a:hover{border-color:#fff}
+footer{border-top:1px solid var(--line);padding:28px 0 48px;font-size:12px;color:var(--mu);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:760px){.wrap{padding:0 18px}.grid{grid-template-columns:1fr;gap:28px}header.hero{padding:34px 0 30px}.lead{font-size:15.5px}h2{font-size:30px}.top nav{gap:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><b>Salmen Khabou</b><nav><a href="../">3D tour</a><a href="../#about">About</a><a href="../assets/Salmen_Khabou_CV.pdf" download>CV</a></nav></div>
+  <header class="hero">
+    <p class="eyebrow">Full-stack developer · Software engineering student</p>
+    <h1>Projects</h1>
+    <p class="lead">I build web apps end to end, from the interface to the server they run on. Here is every project from the tour, in one list.</p>
+    <div class="pills">
+      <a class="pill solid" href="../">Open the 3D tour →</a>
+      <a class="pill" href="../assets/Salmen_Khabou_CV.pdf" download>Download CV (PDF)</a>
+      <a class="pill" href="mailto:salmenkhabou3@gmail.com">Email</a>
+      <a class="pill" href="https://github.com/salmenkhabou" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </header>
+  <main class="grid">
+  <article class="card" id="arabikid" style="--accent:#ff8a1f">
+    <a class="thumb" href="../assets/full/arabikid.webp" target="_blank" rel="noopener" aria-label="Full-page capture of ArabiKid">
+      <img src="../assets/screens-hd/arabikid.webp" alt="Screenshot of ArabiKid" width="1024" height="640" loading="eager" decoding="async">
+    </a>
+    <div class="body">
+      <p class="num">01</p>
+      <h2>ArabiKid</h2>
+      <p class="kind">An Arabic learning app for French-speaking children aged 3 to 12, with live classes taught by real teachers or self-paced lessons, built for families who need it to be safe.</p>
+      <p class="meta">Live · Sole engineer, end to end · Jun – Aug 2026</p>
+      <p class="tags">React · Node.js · PostgreSQL · LiveKit · Docker · GitLab CI</p>
+      <details><summary>What I built</summary><ul><li>React (Vite) front end and a Node/Express + PostgreSQL API, moved from design exports into a reusable component system</li><li>JWT sign-in with TOTP two-factor, role-based access and rate limiting, plus COPPA and GDPR-K measures for a children's product</li><li>Live classes over WebRTC with LiveKit</li><li>An n8n pipeline that turns story ideas into AI-narrated Arabic videos with Veo 3 and FFmpeg</li><li>Linux hosting with Nginx production and staging, Docker, GitLab CI/CD, and Grafana, Prometheus and Loki monitoring</li></ul></details>
+      <p class="links"><a href="https://arabikid.app" target="_blank" rel="noopener">Visit arabikid.app ↗</a><a href="../assets/full/arabikid.webp" target="_blank" rel="noopener">Full page ↗</a></p>
+    </div>
+  </article>
+  <article class="card" id="mtc" style="--accent:#3fd09a">
+    <a class="thumb" href="../assets/full/mtc.webp" target="_blank" rel="noopener" aria-label="Full-page capture of MTC Académie">
+      <img src="../assets/screens-hd/mtc.webp" alt="Screenshot of MTC Académie" width="1024" height="640" loading="eager" decoding="async">
+    </a>
+    <div class="body">
+      <p class="num">02</p>
+      <h2>MTC Académie</h2>
+      <p class="kind">A bilingual French and Chinese platform for training in Traditional Chinese Medicine, with a student portal and an administration back office.</p>
+      <p class="meta">Live · Software engineer</p>
+      <p class="tags">Next.js · NestJS · Prisma · PostgreSQL · Nginx</p>
+      <details><summary>What I built</summary><ul><li>Next.js (App Router) front end, NestJS REST API, PostgreSQL with Prisma</li><li>Tuition billing by nationality: TND for local candidates and EUR for international ones, with RIB or IBAN/SWIFT routing and payment-proof checks</li><li>Live virtual classrooms with Tencent VooV Meeting, and course files on Tencent Cloud Object Storage</li><li>An admin space for applications, learners, courses, sessions, payments, invoices and certificates, emails and an audit log</li><li>A five-container Docker Compose stack (Next.js, NestJS, PostgreSQL, Redis, Nginx) on a Linux VPS with Let's Encrypt and GitLab CI/CD</li></ul></details>
+      <p class="links"><a href="https://mtc-accademy.com" target="_blank" rel="noopener">Visit mtc-accademy.com ↗</a><a href="../assets/full/mtc.webp" target="_blank" rel="noopener">Full page ↗</a></p>
+    </div>
+  </article>
+  <article class="card" id="kohinoor" style="--accent:#f6b23c">
+    <a class="thumb" href="../assets/full/kohinoor.webp" target="_blank" rel="noopener" aria-label="Full-page capture of Kohinoor Kebab">
+      <img src="../assets/screens-hd/kohinoor.webp" alt="Screenshot of Kohinoor Kebab" width="1024" height="640" loading="lazy" decoding="async">
+    </a>
+    <div class="body">
+      <p class="num">03</p>
+      <h2>Kohinoor Kebab</h2>
+      <p class="kind">A website for a kebab house on Krakowskie Przedmieście in Lublin, in Polish, English and French.</p>
+      <p class="meta">Live · Design and development</p>
+      <p class="tags">HTML · CSS · Vanilla JS · Python build · Netlify</p>
+      <details><summary>What I built</summary><ul><li>Plain HTML, CSS and JavaScript, with no framework and no runtime dependencies</li><li>A Python build that generates the three language versions and the privacy pages from one template</li><li>Menu tabs with photo sets, a gallery with a lightbox and a looping hero video</li><li>No cookies, no analytics and no third-party requests on load; Google Maps loads only after a click</li><li>A logo set, favicons and a brand sheet generated from the site's fonts</li></ul></details>
+      <p class="links"><a href="https://kohinoor-kebab-lublin.netlify.app" target="_blank" rel="noopener">Visit the site ↗</a><a href="../assets/full/kohinoor.webp" target="_blank" rel="noopener">Full page ↗</a></p>
+    </div>
+  </article>
+  <article class="card" id="medidesk" style="--accent:#3ea2ff">
+    <a class="thumb" href="../assets/full/medidesk.webp" target="_blank" rel="noopener" aria-label="Full-page capture of MediDesk">
+      <img src="../assets/screens-hd/medidesk.webp" alt="Screenshot of MediDesk" width="1024" height="640" loading="lazy" decoding="async">
+    </a>
+    <div class="body">
+      <p class="num">04</p>
+      <h2>MediDesk</h2>
+      <p class="kind">Practice software for Tunisian clinics: patients find a doctor and book, while doctors and secretaries run the agenda, records and billing.</p>
+      <p class="meta">Prototype, in development · Full-stack development</p>
+      <p class="tags">React · Vite · Express · Docker · GitLab CI</p>
+      <details><summary>What I built</summary><ul><li>React (Vite) front end and an Express API</li><li>Separate spaces for patients, doctors, secretaries and platform admins</li><li>A shared doctor and secretary agenda, a live waiting-room queue and an SMS alert when two patients are left ahead</li><li>Prescriptions with drug-interaction and allergy alerts, medical documents, and a filter for CNAM-affiliated doctors</li><li>Doctor subscriptions, with access suspended when a subscription expires</li><li>A written security audit; demo data is off by default and the app is not yet used with real patient data</li></ul></details>
+      <p class="links"><a href="https://github.com/salmenkhabou/Medidesk" target="_blank" rel="noopener">View on GitHub ↗</a><a href="../assets/full/medidesk.webp" target="_blank" rel="noopener">Full page ↗</a></p>
+    </div>
+  </article>
+  <article class="card" id="ampdefend" style="--accent:#ff3b5c">
+    <a class="thumb" href="../assets/full/ampdefend.webp" target="_blank" rel="noopener" aria-label="Full-page capture of AMPDefend">
+      <img src="../assets/screens-hd/ampdefend.webp" alt="Screenshot of AMPDefend" width="1024" height="640" loading="lazy" decoding="async">
+    </a>
+    <div class="body">
+      <p class="num">05</p>
+      <h2>AMPDefend</h2>
+      <p class="kind">A security product for energy infrastructure: Raspberry Pi honeypots that detect, log and block attacks on smart grids and EV chargers, as a plug-and-play, offline defence.</p>
+      <p class="meta">Archived project · Software engineer</p>
+      <p class="tags">Next.js · TypeScript · Python · Raspberry Pi · Flutter</p>
+      <details><summary>What I built</summary><ul><li>Raspberry Pi honeypots in Python, using Modbus/TCP and OCPP</li><li>A Next.js and TypeScript dashboard with a live attack map, alerts and threat analytics</li><li>A Flutter companion app</li></ul></details>
+      <p class="links"><a href="https://github.com/salmenkhabou/AMPDEFEND_WEBSITE" target="_blank" rel="noopener">View on GitHub ↗</a><a href="../assets/full/ampdefend.webp" target="_blank" rel="noopener">Full page ↗</a></p>
+    </div>
+  </article>
+  <article class="card" id="opus" style="--accent:#e2c27a">
+    <a class="thumb" href="../assets/full/opus.webp" target="_blank" rel="noopener" aria-label="Full-page capture of Athena">
+      <img src="../assets/screens-hd/opus.webp" alt="Screenshot of Athena" width="1024" height="640" loading="lazy" decoding="async">
+    </a>
+    <div class="body">
+      <p class="num">06</p>
+      <h2>Athena</h2>
+      <p class="kind">A gallery of classical philosophy told through famous paintings, where each figure on the canvas leads to the ideas behind it.</p>
+      <p class="meta">Personal project · Design and development</p>
+      <p class="tags">React · Vite · GSAP</p>
+      <details><summary>What I built</summary><ul><li>React and Vite, animated with GSAP</li><li>Hotspots on each painting that open the figures and their schools of thought</li><li>A philosopher quiz, a Socrates oracle, a wisdom wheel and a debate arena</li><li>A paint-restorer canvas, a magnifying lens, a scavenger hunt and four colour themes</li></ul></details>
+      <p class="links"><a href="https://github.com/salmenkhabou/athena" target="_blank" rel="noopener">View on GitHub ↗</a><a href="../assets/full/opus.webp" target="_blank" rel="noopener">Full page ↗</a></p>
+    </div>
+  </article>
+  <article class="card" id="streaks" style="--accent:#a78bfa">
+    <a class="thumb" href="../assets/full/streaks.webp" target="_blank" rel="noopener" aria-label="Full-page capture of Streaks">
+      <img src="../assets/screens-hd/streaks.webp" alt="Screenshot of Streaks" width="1024" height="640" loading="lazy" decoding="async">
+    </a>
+    <div class="body">
+      <p class="num">07</p>
+      <h2>Streaks</h2>
+      <p class="kind">A habit tracker that rewards keeping a streak, packaged as a mobile app.</p>
+      <p class="meta">Android build · Design and development</p>
+      <p class="tags">React · Capacitor · Local notifications</p>
+      <details><summary>What I built</summary><ul><li>React and Vite, packaged for Android and iOS with Capacitor</li><li>Local notifications and on-device storage</li><li>XP levels, habit templates, a calendar view and a vacation mode</li></ul></details>
+      <p class="links"><a href="https://github.com/salmenkhabou/HABITS" target="_blank" rel="noopener">View on GitHub ↗</a><a href="../assets/full/streaks.webp" target="_blank" rel="noopener">Full page ↗</a></p>
+    </div>
+  </article>
+  <article class="card" id="lapalma" style="--accent:#5ee0c8">
+    <a class="thumb" href="../assets/full/lapalma.webp" target="_blank" rel="noopener" aria-label="Full-page capture of La Palma AR Menu">
+      <img src="../assets/screens-hd/lapalma.webp" alt="Screenshot of La Palma AR Menu" width="1024" height="640" loading="lazy" decoding="async">
+    </a>
+    <div class="body">
+      <p class="num">08</p>
+      <h2>La Palma AR Menu</h2>
+      <p class="kind">A restaurant menu that shows each dish in 3D when you point your phone at the printed menu.</p>
+      <p class="meta">Prototype · Development</p>
+      <p class="tags">WebAR · MindAR · three.js</p>
+      <details><summary>What I built</summary><ul><li>Runs in the phone's browser over HTTPS, with no app to install</li><li>MindAR image tracking anchored to the printed menu</li><li>3D dish models in glTF</li><li>A web menu with starters, mains, desserts and drinks</li></ul></details>
+      <p class="links"><a href="https://github.com/salmenkhabou/AR-Menu" target="_blank" rel="noopener">View on GitHub ↗</a><a href="../assets/full/lapalma.webp" target="_blank" rel="noopener">Full page ↗</a></p>
+    </div>
+  </article>
+  <article class="card" id="lifetracker" style="--accent:#ff6fae">
+    <a class="thumb" href="../assets/full/lifetracker.webp" target="_blank" rel="noopener" aria-label="Full-page capture of LifeTracker">
+      <img src="../assets/screens-hd/lifetracker.webp" alt="Screenshot of LifeTracker" width="1024" height="640" loading="lazy" decoding="async">
+    </a>
+    <div class="body">
+      <p class="num">09</p>
+      <h2>LifeTracker</h2>
+      <p class="kind">A daily planner for building habits and planning the week.</p>
+      <p class="meta">Personal project · Design and development</p>
+      <p class="tags">Angular · Supabase</p>
+      <details><summary>What I built</summary><ul><li>Angular front end with Supabase for sign-in and data</li><li>A dashboard, today's habits, a weekly planner and progress tracking</li></ul></details>
+      <p class="links"><a href="https://github.com/salmenkhabou/DAILY" target="_blank" rel="noopener">View on GitHub ↗</a><a href="../assets/full/lifetracker.webp" target="_blank" rel="noopener">Full page ↗</a></p>
+    </div>
+  </article>
+  <article class="card" id="coffee" style="--accent:#d9a066">
+    <a class="thumb" href="../assets/full/coffee.webp" target="_blank" rel="noopener" aria-label="Full-page capture of Coffee Shop">
+      <img src="../assets/screens-hd/coffee.webp" alt="Screenshot of Coffee Shop" width="1024" height="640" loading="lazy" decoding="async">
+    </a>
+    <div class="body">
+      <p class="num">10</p>
+      <h2>Coffee Shop</h2>
+      <p class="kind">Ordering site for a coffee shop</p>
+      
+      <p class="tags">React · Supabase · Tailwind</p>
+      
+      <p class="links"><a href="https://github.com/salmenkhabou/version-mixte" target="_blank" rel="noopener">View on GitHub ↗</a><a href="../assets/full/coffee.webp" target="_blank" rel="noopener">Full page ↗</a></p>
+    </div>
+  </article>
+  </main>
+  <footer><span>Every screenshot is a capture of a project designed and built by Salmen Khabou.</span><a href="../">← Back to the 3D tour</a></footer>
+</div>
+</body>
+</html>

@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { GLTFLoader } from "./vendor/addons/loaders/GLTFLoader.js";
+import { MeshoptDecoder } from "./vendor/addons/libs/meshopt_decoder.module.js";
 import { PROJECTS, STUDIO } from "./data/projects.js";
 
 // ---------- constants ----------
@@ -26,7 +27,14 @@ const fracOf = (tex) => { const im = tex && tex.image; return im && im.width ? M
 
 // ---------- renderer / scene ----------
 const canvas = document.getElementById("gl");
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
+} catch (err) {
+  // no WebGL on this device: show the plain list of projects instead
+  location.replace("projects/");
+  throw err;
+}
 const isMobile = matchMedia("(max-width: 760px)").matches || /Mobi|Android/i.test(navigator.userAgent);
 renderer.setPixelRatio(Math.min(devicePixelRatio, isMobile ? 1.5 : 2));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -51,7 +59,7 @@ const texLoader = new THREE.TextureLoader(manager);
 const panels = [];
 const screenTex = new Map();
 for (const p of PROJECTS) {
-  const t = texLoader.load(`assets/screens/${p.id}.jpg`, () => {
+  const t = texLoader.load(`assets/screens/${p.id}.webp`, () => {
     // attach the wall copies once the picture exists
     for (const s of panels) if (s.src === t) {
       s.frac = fracOf(t);
@@ -146,7 +154,7 @@ scene.add(rimLight);
 const figure = new THREE.Group();
 scene.add(figure);
 let mixer = null;
-new GLTFLoader(manager).load("assets/models/Soldier.glb", (gltf) => {
+new GLTFLoader(manager).setMeshoptDecoder(MeshoptDecoder).load("assets/models/Soldier.glb", (gltf) => {
   const model = gltf.scene;
   const dark = new THREE.MeshStandardMaterial({ color: 0x0d0e14, roughness: 0.55, metalness: 0.15 });
   model.traverse((o) => { if (o.isMesh) { o.material = dark; o.castShadow = true; o.frustumCulled = false; } });
@@ -191,7 +199,7 @@ scene.add(presenter);
 const hdCache = new Map();
 function hdTexture(p) {
   if (!hdCache.has(p.id)) {
-    const t = new THREE.TextureLoader().load(`assets/screens-hd/${p.id}.jpg`, () => { t.userData.frac = fracOf(t); t.repeat.set(1, t.userData.frac); });
+    const t = new THREE.TextureLoader().load(`assets/screens-hd/${p.id}.webp`, () => { t.userData.frac = fracOf(t); t.repeat.set(1, t.userData.frac); });
     t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
     hdCache.set(p.id, t);
   }
@@ -290,7 +298,7 @@ function openModal(p) {
   $("c-built").replaceChildren(...(st.built || []).map((t) => { const li = document.createElement("li"); li.textContent = t; return li; }));
   $("c-link").href = p.url; $("c-link").textContent = label;
   document.querySelector("#modal .case").style.setProperty("--accent", p.glow);
-  $("m-img").src = `assets/full/${p.id}.jpg`;
+  $("m-img").src = `assets/full/${p.id}.webp`;
   $("m-img").alt = `Full-page capture of ${p.name}`;
   showSheet($("modal"));
   $("m-scroll").scrollTop = 0;

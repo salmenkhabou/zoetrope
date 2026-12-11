@@ -1,6 +1,9 @@
 [build]
   publish = "."
-  command = "echo static"
+  command = "node tools/build-projects-page.mjs"
+
+[build.environment]
+  NODE_VERSION = "22"
 
 [[headers]]
   for = "/assets/*"

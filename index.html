@@ -13,7 +13,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://salmen-zoetrope.netlify.app/">
 <link rel="stylesheet" href="style.css">
+<link rel="modulepreload" href="vendor/three.module.min.js">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 </head>
 <body>
@@ -24,7 +27,7 @@
 
 <header class="topbar">
   <a class="brand" href="#" data-goto="0">Salmen Khabou</a>
-  <nav><button id="btn-about">About</button><span class="dash"></span><button id="btn-index">Index</button><span class="dash"></span><button id="btn-sound">Sound off</button></nav>
+  <nav><a href="projects/">Projects</a><span class="dash"></span><button id="btn-about">About</button><span class="dash d-index"></span><button id="btn-index">Index</button><span class="dash"></span><button id="btn-sound">Sound off</button></nav>
 </header>
 
 <section class="ov hero" data-from="0" data-to="0.055">
@@ -144,7 +147,7 @@
 </div>
 
 <div id="scroll"></div>
-<noscript><p style="position:fixed;inset:auto 0 40px;text-align:center;color:#fff">This portfolio needs JavaScript and WebGL.</p></noscript>
+<noscript><p style="position:fixed;inset:auto 0 40px;text-align:center;color:#fff">The 3D tour needs JavaScript. <a href="projects/" style="color:#fff">See all projects as a list →</a></p></noscript>
 <script type="module" src="app.js"></script>
 </body>
 </html>
